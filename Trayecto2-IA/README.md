@@ -254,10 +254,6 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 - **Actividades realizadas:** Pendiente de documentar.
 - **Resultados obtenidos:** Pendiente de documentar.
 
-### Semana 3 — Evaluación y selección de modelos
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
 
 
 ## 👨‍💻 Equipo de desarrollo
