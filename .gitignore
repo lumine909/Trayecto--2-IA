@@ -5,7 +5,6 @@ __pycache__/
 *.pyc
 
 # Carpetas de código Python del proyecto
-backend/
 test/
 backend/__pycache__/
 backend/*.pyc
