@@ -77,7 +77,7 @@ Desarrollar una experiencia de mensajería asistida por inteligencia artificial 
 ## 📁 Estructura del proyecto
 
 ```text
-Maquetacion-IA/
+Trayecto--2-IA
 ├── assets/
 │   └── img/
 │       └── tyr-logo.png       # Logo oficial del proyecto
