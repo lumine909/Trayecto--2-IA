@@ -1,7 +1,7 @@
 <div align="center">
 
 ### Team Tier contributors
-* Jose Daniel Pabon Villanueva 
+* Jose Daniel Pabon Villanueva
 * Francisco Javier Salgado Hernandez
 * Diego Alejandro Agudelo Torres
 * Esnaider Andrey Muñoz Velez
@@ -38,24 +38,24 @@
 
 ## 📌 Descripción
 
-TYR es un prototipo de asistente de inteligencia artificial diseñado para optimizar la experiencia de mensajería. Busca facilitar la comprensión de conversaciones, identificar información relevante y generar sugerencias de respuesta bajo principios de inteligencia artificial ética y responsable.
+TYR es un prototipo de asistente de inteligencia artificial diseñado para optimizar la experiencia de mensajería. Busca facilitar la comprensión de conversaciones, identificar información relevante y generar sugerencias de respuesta bajo principios de inteligencia artificial ética y responsable, procesamiento efímero y control humano.
 
 ## 🎯 Objetivo del proyecto
 
-Desarrollar una experiencia de mensajería asistida por inteligencia artificial que permita comprender mejor las conversaciones, reconocer información importante y apoyar al usuario en la generación de respuestas.
+Diseñar, desarrollar y validar un prototipo funcional de asistente de inteligencia artificial ético y seguro integrado visualmente sobre WhatsApp Web (**TYR**), aplicando ingeniería de prompts estructurada, filtros de privacidad previa y posterior (guardrails), bloqueos de alto impacto y conexión modular mediante servidor proxy en Python.
 
 ## 🧰 Tecnologías y herramientas
 
 ### Lenguajes y tecnologías
 - **HTML5:** estructura de la interfaz.
 - **CSS3:** estilos y presentación visual.
-- **Python:** tecnología indicada para el proyecto.
+- **Python:** servidor proxy y lógica de respaldo/validación en el backend.
 
 ### Herramientas de inteligencia artificial
 - **ChatGPT:** apoyo en la generación y revisión de ideas.
-- **Gemini:** apoyo en la investigación y la exploración de soluciones.
-- **Claude:** apoyo en el desarrollo de la maquetación y la integración con IA.
-- **OpenCode:** apoyo en la generación de código del backend.
+- **Gemini:** apoyo en la investigación, exploración de soluciones y estructuración de prompts.
+- **Claude:** apoyo en el desarrollo de la maquetación (Semana 1) e integración de reglas éticas y flujo de IA (Semana 2).
+- **OpenCode:** apoyo en la automatización del código del backend en Python (Semana 2).
 
 ### Herramientas y plataformas
 - **Git:** control de versiones.
@@ -63,25 +63,27 @@ Desarrollar una experiencia de mensajería asistida por inteligencia artificial 
 
 ## ✨ Características principales
 
-- 💬 Interfaz conversacional.
-- 🧠 Simulación de respuestas de inteligencia artificial.
+- 💬 Interfaz conversacional en formato burbuja flotante y panel acompañante.
+- 🧠 Simulación de respuestas de inteligencia artificial y preparación para integración de API.
 - 📝 Resumen de conversaciones.
 - 📌 Identificación de decisiones y compromisos.
 - 💡 Sugerencias de respuestas.
-- 🎭 Personalización del tono.
-- 🕒 Historial de conversación durante la sesión.
-- ⚙️ Gestión centralizada de estados.
-- 🛠️ Panel de pruebas para desarrolladores.
-- ⚠️ Manejo de errores y reintentos.
+- 🎭 Personalización del tono (Formal, Amigable, Profesional, Directo, Creativo).
+- 🕒 Historial de conversación efímero durante la sesión.
+- ⚙️ Gestión centralizada de estados (`TyrStateManager`).
+- 🛠️ Panel de pruebas para desarrolladores (`#devSwitcher` + `#devToggle`).
+- ⚠️ Manejo de errores, reintentos, pausa humana y bloqueos de alto impacto.
 
 ## 📁 Estructura del proyecto
 
 ```text
-Trayecto--2-IA
+Trayecto--2-IA/
 ├── assets/
 │   └── img/
 │       └── tyr-logo.png       # Logo oficial del proyecto
 ├── backend/
+│   └── __pycache__/ 
+│       └── server.cpython-314.pyc 
 │   └── server.py              # Servidor proxy en Python
 ├── css/
 │   └── styles.css             # Estilos de la interfaz
@@ -96,24 +98,31 @@ Trayecto--2-IA
 ## 🎨 Diseño y experiencia de usuario
 
 ### Identidad visual
-TYR utiliza una identidad visual inspirada en una estética tecnológica y minimalista.
+TYR utiliza una identidad visual inspirada en la mitología nórdica (Týr) fusionada con una estética futurista y minimalista, usando **Cinzel** para el logotipo/título y **Sora** para la interfaz, junto con un símbolo geométrico basado en la **T** y la runa **Tiwaz**.
 
 ### Paleta de colores
+La paleta se extrajo del logo oficial y se centralizó en variables CSS.
+
 | Color | Código HEX | Aplicación |
 |---|---|---|
-| Por definir | Por definir | Por definir |
+| Obsidiana | `#0B0E14` | Fondo base oscuro |
+| Pizarra | `#131822` | Superficies y contenedores |
+| Titanio / Plata metálica | `#8E9BAE` / `#E2E8F0` | Detalles metálicos, textos y bordes |
+| Cian eléctrico | `#00F0FF` | Acento principal y runa activa |
+| Verde esmeralda | `#00E676` | Estado disponible y confirmaciones |
+| Ámbar / Rojo de estado | `#FFB020` / `#FF4D4D` | Avisos, pausa, bloqueo y errores |
 
 ### Tipografía
-Por definir.
+**Cinzel** (logotipo y títulos) y **Sora** (textos y controles de la interfaz), con soporte de carga web y fallback limpio.
 
 ### Estados de la interfaz
 
 | Estado | Identificador | Descripción |
 |---|---|---|
-| Inicial | `empty` | Estado inicial del asistente. |
-| Cargando | `loading` | Simulación del procesamiento de información. |
-| Respuesta | `response` | Presentación de los resultados. |
-| Error | `error` | Gestión de errores y reintentos. |
+| Inicial | `empty` | Saludo, aviso de IA responsable, sugerencias rápidas y simulación de chat largo. |
+| Cargando | `loading` | Animación rúnica, mensajes de progreso objetivos, simulación de fallo y limpieza de timers. |
+| Respuesta | `response` | Resumen estructurado, selector de tono, fuentes transparentes y acciones rápidas. |
+| Error | `error` | Feedback del error, motivo del fallo, reintentos y control humano/reinicio. |
 
 ## 🏗️ Arquitectura y funcionamiento
 
@@ -121,29 +130,30 @@ Por definir.
 
 | Componente | Responsabilidad |
 |---|---|
-| `TyrStateManager` | Gestión de estados e historial. |
-| `runTyrAgent()` | Simulación del procesamiento del asistente. |
-| `render()` | Actualización de la interfaz. |
-| `escapeHtml()` | Escape de caracteres HTML. |
-| Event Listeners | Gestión de las interacciones del usuario. |
+| `TyrStateManager` | Gestión centralizada de estados, historial efímero, pausa y bloqueos. |
+| `runTyrAgent()` | Capa de servicio para simulación local y conexión a API/proxy. |
+| `render()` | Renderizado de estados y componentes de la interfaz. |
+| `escapeHtml()` | Escape de caracteres HTML para prevenir inyección/XSS. |
+| `backend/server.py` | Servidor proxy en Python con saneo y bloqueos de respaldo. |
+| Event Listeners | Gestión de interacciones del usuario, barra de pruebas y atajos. |
 
 ### Flujo de funcionamiento
-El flujo detallado de funcionamiento se encuentra pendiente de documentar.
+El flujo parte desde la interfaz de TYR hacia `TyrStateManager`, aplica saneo y controles éticos previos, pasa por el estado de carga con limpieza de temporizadores y resuelve hacia respuesta (con resumen, tono y fuentes) o error (con reintentos y control humano), manteniendo los datos en memoria efímera durante la sesión.
 
 ### Decisiones técnicas
-Pendiente de documentar.
+Se separaron la gestión de estados, los filtros éticos y la capa de comunicación/simulación para mantener el código modular, evitar fugas de temporizadores, proteger las claves en el servidor y permitir pruebas sin depender de una conexión externa activa.
 
 ## 🛡️ Inteligencia artificial ética y responsable
 
 El proyecto contempla los siguientes aspectos:
 
-- **Privacidad y protección de datos.**
-- **Prevención de sesgos.**
-- **Transparencia y explicabilidad.**
-- **Consentimiento del usuario.**
-- **Gestión de la memoria.**
-- **Tratamiento de situaciones de alto impacto.**
-- **Supervisión humana.**
+- **Privacidad y protección de datos:** ocultamiento de nombres propios, cédulas/documentos y correos; sin lectura de QR, códigos de barras ni archivos sin permiso explícito.
+- **Prevención de sesgos y puntuación social:** sin puntuaciones sociales, rankings ni juicios sobre personas.
+- **Transparencia y explicabilidad:** aviso visible de IA, indicación de fuentes y trazabilidad de guardrails.
+- **Consentimiento y control humano:** permisos explícitos para enlaces/archivos/QR, modo pausa y control humano.
+- **Gestión de la memoria:** memoria efímera por sesión, sin persistencia ni entrenamiento con datos del usuario.
+- **Tratamiento de situaciones de alto impacto:** bloqueo ante instituciones de salud certificadas y alertas legales, bancarias o de emergencia.
+- **Supervisión humana:** validación y control del usuario antes de confiar o enviar respuestas.
 
 ## 🤖 Evaluación de modelos de inteligencia artificial
 
@@ -151,20 +161,6 @@ El proyecto contempla los siguientes aspectos:
 - Gemma 4 31B.
 - Nemotron 3 Ultra.
 - ERNIE-5.5-Flash-Preview.
-
-### Criterios de evaluación
-
-| Criterio | Descripción | Ponderación |
-|---|---|---|
-| Por definir | Por definir | Por definir |
-
-### Matriz comparativa
-
-| Modelo | Puntuación | Observaciones |
-|---|---:|---|
-| Gemma 4 31B | Pendiente | Pendiente |
-| Nemotron 3 Ultra | Pendiente | Pendiente |
-| ERNIE-5.5-Flash-Preview | Pendiente | Pendiente |
 
 ### Modelo seleccionado
 
@@ -176,11 +172,11 @@ Pendiente de documentar.
 ## 🚀 Instalación y ejecución
 
 ### Requisitos previos
-
+- Python 3.10 o superior.
 - Navegador web moderno.
 - Editor de código.
 - Git.
-- Live Server (opcional).
+- Una clave de API de OpenRouter (solo para el modo funcional).
 
 ### Pasos
 
@@ -188,62 +184,44 @@ Pendiente de documentar.
 
    ```bash
    git clone https://github.com/Daniel696996/Trayecto2-IA.git
-   ```
-
-2. **Acceder al directorio del proyecto:**
-
-   ```bash
    cd Trayecto2-IA
    ```
 
-3. **Abrir el proyecto en Visual Studio Code:**
+2. **Iniciar el backend con la clave** (reemplaza `TU_CLAVE`):
+
+   Windows (PowerShell):
+   ```powershell
+   $env:ERNIE_API_KEY="TU_CLAVE"; python backend/server.py
+   ```
+
+   Linux / macOS:
+   ```bash
+   export ERNIE_API_KEY="TU_CLAVE"
+   python3 backend/server.py
+   ```
+
+3. **Abrir la aplicación desde el servidor:** `http://127.0.0.1:8787/`.
+
+   Si se abre `index.html` como archivo, la aplicación funciona en modo simulación local.
+
+4. **Verificar la configuración:**
 
    ```bash
    code .
    ```
 
-4. **Ejecutar la aplicación:**
+5. **Ejecutar la aplicación:**
 
    Abre `index.html` directamente en el navegador o utiliza la extensión Live Server de Visual Studio Code.
 
-## ⚙️ Configuración del modelo
-
-TYR usa **ERNIE-5.5-Flash-Preview (free)** a través de OpenRouter. La clave de API se configura en el backend y nunca llega al navegador.
-
-| Variable | Valor por defecto | Descripción |
-|---|---|---|
-| `TYR_PROVIDER` | `ernie` | Proveedor: `ernie` o `anthropic`. Si no se define, usa ERNIE cuando hay clave y Anthropic solo si no hay clave de ERNIE. |
-| `ERNIE_API_KEY` | — | Clave de OpenRouter. Alternativa: `OPENROUTER_API_KEY`. |
-| `ERNIE_MODEL` | `baidu/ernie-5.5-flash-preview:free` | Identificador del modelo en OpenRouter. |
-| `ERNIE_URL` | `https://openrouter.ai/api/v1/chat/completions` | Endpoint compatible con Chat Completions. |
-| `ANTHROPIC_API_KEY` | — | Compatibilidad: se usa si no hay clave de ERNIE. |
-
-**Ejecutar TYR con ERNIE-5.5-Flash-Preview (free):**
-
-```bash
-export ERNIE_API_KEY="sk-or-..."
-python3 backend/server.py
-```
-
-En Windows (PowerShell): `$env:ERNIE_API_KEY="sk-or-..."`.
-
-**Verificar el backend:**
-
-```bash
-curl http://127.0.0.1:8787/api/health
-curl -X POST http://127.0.0.1:8787/api/tyr \
-  -H "Content-Type: application/json" \
-  -d '{"messages":[{"role":"user","content":"Participante 1: entrega el viernes"}]}'
-python3 tests/run_tests.py
-```
-
-El indicador de la cabecera muestra **Modo Funcional · Modelo real** cuando la respuesta viene del modelo, **Modo Prueba · Respaldo local** cuando la IA real no respondió, y **Modo Prueba · Simulación local** cuando no hay backend.
-
 ## 🧪 Pruebas y validaciones
+
+Resultados de `tests/run_tests.py` al cierre de la Semana 3:
 
 | Prueba | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|
-| Por definir | Por definir | Por definir | Pendiente |
+| Transición entre los 4 estados (`empty`, `loading`, `response`, `error`) | Cambio visual limpio sin timers colgados | Validado en la maquetación y pruebas del prototipo | Completado |
+| Saneo de datos sensibles y bloqueos de alto impacto | Ocultamiento de datos y bloqueo en casos críticos | Validado en las capas de ética y servidor proxy | Completado |
 
 ## 📊 Estado actual del proyecto
 
@@ -277,21 +255,20 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 ## 📅 Evolución del proyecto
 
-### Semana 1 — Diseño y prototipado
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
+### Semana 1 — Creación del Asistente IA y Maquetación de los 4 Estados
+- **Objetivo:** Construir una maqueta navegable de TYR con identidad visual definida y flujo de interacción en sus 4 estados principales (`empty`, `loading`, `response` y `error`).
+- **Actividades realizadas:** Organización en célula, depuración del prompt, maquetación en HTML/CSS con apoyo de Claude y estructuración de los 4 estados y controles de prueba.
+- **Resultados obtenidos:** Prototipo visual y funcional de los 4 estados listo para iterar y escalar.
 
-### Semana 2 — Inteligencia artificial responsable
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
+### Semana 2 — Privacidad, Reglas Éticas, Alto Impacto y Servidor Backend
+- **Objetivo:** Incorporar las reglas de IA ética y responsable, los bloqueos de alto impacto, la memoria efímera y la base del servidor proxy en Python.
+- **Actividades realizadas:** Definición de restricciones de privacidad y alto impacto, integración de filtros con Claude y automatización del servidor proxy en Python (`backend/server.py`) con OpenCode.
+- **Resultados obtenidos:** Base ética y de backend integrada sobre la maquetación de TYR.
 
 ### Semana 3 — Evaluación y selección de modelos
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
-
+- **Objetivo:** Evaluar los modelos candidatos (`Gemma 4 31B`, `Nemotron 3 Ultra` y `ERNIE-5.5-Flash-Preview`), seleccionar uno e integrarlo al prototipo a través del backend.
+- **Actividades realizadas:** Revisión comparativa de los modelos propuestos, selección de `ERNIE-5.5-Flash-Preview` y preparación de la documentación y pruebas asociadas.
+- **Resultados obtenidos:** Definición del modelo objetivo para la integración funcional y registro del avance en la documentación del proyecto.
 
 ## 👨‍💻 Equipo de desarrollo
 
@@ -299,7 +276,7 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 | Integrante | Rol | Responsabilidad | GitHub |
 |---|---|---|---|
-| José Daniel Pabón Villanueva | Backend | Desarrollo del backend y de la página con herramientas de IA. | [@Dani3VILL_99](https://github.com/Dani3VILL_99) |
+| José Daniel Pabón Villanueva | Backend | Desarrollo del backend y de la página con herramientas de IA. | [@Daniel696996](https://github.com/Daniel696996) |
 | Francisco Javier Salgado Hernández | Frontend | Diseño de la colorimetría y del estilo del asistente de IA. | [@salgadofrancisco920](https://github.com/salgadofrancisco920) |
 | Diego Alejandro Agudelo Torres | Unificación de prompts | Unificar los prompts y los ajustes de los demás integrantes. | [@alejo761-collab](https://github.com/alejo761-collab) |
 | Esnaider Andrey Muñoz Velez | Documentador | Verificar que el trabajo cumpla con lo requerido en la documentación. | [@lumine909](https://github.com/lumine909) |
@@ -308,7 +285,7 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 - **José Daniel Pabón Villanueva:** danielpabon899@gmail.com
 - **Francisco Javier Salgado Hernández:** salgadofrancisco920@gmail.com
 - **Diego Alejandro Agudelo Torres:** alejandroagudelo761@gmail.com
-- **Esnaider Andrey Muñoz Velez:** luminevelez@gmail.com
+- **Esnaider Andrey Muñoz Vélez:** luminevelez@gmail.com
 
 ## 🏫 Contexto académico
 
@@ -320,7 +297,7 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 ## 📝 Conclusiones
 
-Pendiente de documentar.
+Contar con una base modular desde la Semana 1 y sumar reglas éticas, memoria efímera y un servidor proxy en la Semana 2 permitió ordenar el desarrollo de TYR y proteger la privacidad antes de avanzar en etapas posteriores.
 
 ---
 
